@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4338ca"/><stop offset="1" stop-color="#a5b4fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#g)"/>
+  <circle cx="300" cy="300" r="150" fill="#ffffff" opacity="0.16"/>
+  <circle cx="300" cy="262" r="78" fill="#ffffff" opacity="0.85"/>
+  <path d="M162 470 C162 372 224 330 300 330 C376 330 438 372 438 470 Z" fill="#ffffff" opacity="0.85"/>
+  <rect x="60" y="560" width="480" height="1" fill="#ffffff" opacity="0.35"/>
+  <text x="300" y="628" text-anchor="middle" font-size="40" font-weight="bold" fill="#ffffff" letter-spacing="2">DAVID H.</text>
+  <text x="300" y="674" text-anchor="middle" font-size="24" fill="#ffffff" opacity="0.85" letter-spacing="1">Lead de Ingeniería</text>
+  <text x="300" y="716" text-anchor="middle" font-size="17" fill="#ffffff" opacity="0.6" letter-spacing="4">BLUE CODES</text>
+</svg>

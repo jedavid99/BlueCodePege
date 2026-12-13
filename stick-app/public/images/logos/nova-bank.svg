@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="44" viewBox="0 0 200 44" font-family="Arial, Helvetica, sans-serif">
+  <g fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 L16 6 L28 14" /><path d="M7 14 V27 M13 14 V27 M19 14 V27 M25 14 V27" /><path d="M4 27 H28" /></g>
+  <text x="42" y="21" font-size="14" font-weight="bold" fill="#0f172a" letter-spacing="0.5">NOVA BANK</text>
+  <text x="42" y="35" font-size="9.5" font-weight="bold" fill="#64748b" letter-spacing="2.4">CORP</text>
+</svg>
