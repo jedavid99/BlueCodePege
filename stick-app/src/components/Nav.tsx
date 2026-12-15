@@ -77,14 +77,19 @@ export function Nav() {
             : 'border-slate-200/80 shadow-[0_6px_24px_rgba(15,23,42,0.08)]'
         }`}
       >
-        <a className="flex items-center gap-2 group focus:outline-none shrink-0" href={homeAnchor('#inicio')}>
-          <span className="font-headline-sm text-lg sm:text-xl uppercase tracking-wider text-slate-900 font-bold whitespace-nowrap">
-            {site.brand.main}
-            <span className="text-blue-600 group-hover:text-blue-700 transition-colors duration-200">
-              {' '}
-              {site.brand.accent}
-            </span>
-          </span>
+        <a
+          className="flex items-center group focus:outline-none shrink-0"
+          href={homeAnchor('#inicio')}
+          aria-label={`${site.brand.main} ${site.brand.accent}`}
+        >
+          {/* Logotipo Blue Code: versión en tinta sobre la píldora blanca */}
+          <img
+            src="/images/logos/bluecode-logo.png"
+            alt={`${site.brand.main} ${site.brand.accent}`}
+            width={313}
+            height={122}
+            className="h-9 sm:h-10 w-auto transition-transform duration-200 group-hover:-translate-y-0.5"
+          />
         </a>
 
         <nav className="hidden lg:flex items-center gap-1 xl:gap-2 text-xs font-semibold uppercase tracking-wider">

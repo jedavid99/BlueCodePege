@@ -69,10 +69,13 @@ export function Footer() {
               to="/"
               className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded"
             >
-              <span className="font-headline-sm text-xl uppercase tracking-wider text-slate-900 font-bold">
-                {site.brand.main}
-                <span className="text-blue-600"> {site.brand.accent}</span>
-              </span>
+              <img
+                src="/images/logos/bluecode-logo.png"
+                alt={`${site.brand.main} ${site.brand.accent}`}
+                width={313}
+                height={122}
+                className="h-10 sm:h-11 w-auto"
+              />
             </Link>
             <p className="text-sm text-slate-600 leading-relaxed max-w-sm">{tagline}</p>
 

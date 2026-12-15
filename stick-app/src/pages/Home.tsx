@@ -54,7 +54,7 @@ export function Home() {
       name: 'Blue Codes',
       alternateName: site.brand.main,
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/favicon.svg`,
+      logo: `${SITE_URL}/images/logos/bluecode-logo.png`,
       description:
         'Estudio de desarrollo de software y arquitectura cloud: SaaS, apps y plataformas de misión crítica a medida.',
       sameAs: socials,
