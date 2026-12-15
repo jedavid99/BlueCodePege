@@ -5,6 +5,7 @@ import { getSession, logout } from './auth';
 import { initials } from './profile';
 import { useProjects } from './store';
 import { markAllRead, markMessage, unreadCount, useMessages } from '../store/inbox';
+import { useSeo } from '../seo';
 
 const NAV = [
   { to: '/admin', label: 'Resumen', icon: 'dashboard', end: true },
@@ -82,6 +83,9 @@ export function AdminLayout() {
 
   // El menú móvil se cierra solo al cambiar de sección.
   useEffect(() => setMenuOpen(false), [pathname]);
+
+  // El panel no debe aparecer en los buscadores.
+  useSeo({ title: 'Panel de administración', description: 'Área privada de administración de Blue Codes.', noindex: true });
 
   // Escape cierra el menú móvil abierto.
   useEffect(() => {

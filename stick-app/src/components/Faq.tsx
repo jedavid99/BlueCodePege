@@ -2,11 +2,27 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Reveal } from './Reveal';
 import { useDict } from '../i18n';
+import { useJsonLd } from '../seo';
 
 export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const d = useDict();
   const faqs = d.faq.items;
+
+  // Datos estructurados: las preguntas visibles se marcan como FAQPage para
+  // que Google pueda mostrarlas como rich result. Se regeneran con el idioma.
+  useJsonLd(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+    'faq',
+  );
 
   return (
     <section className="w-full bg-white py-20 lg:py-28 border-t border-slate-200/80" id="faq">
@@ -75,9 +91,9 @@ export function Faq() {
                   <span className="material-symbols-outlined text-[20px]">support_agent</span>
                 </div>
                 <div>
-                  <h4 className="font-headline-sm text-sm uppercase text-slate-900 font-bold">
+                  <h3 className="font-headline-sm text-sm uppercase text-slate-900 font-bold">
                     {d.faq.cta.title}
-                  </h4>
+                  </h3>
                   <p className="text-xs text-slate-600 mt-0.5">{d.faq.cta.text}</p>
                 </div>
               </div>

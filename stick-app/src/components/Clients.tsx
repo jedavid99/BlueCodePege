@@ -28,9 +28,9 @@ export function Clients() {
           <span className="text-xs uppercase tracking-widest text-blue-600 font-semibold">
             {d.clients.eyebrow}
           </span>
-          <h3 className="font-headline-sm text-xl uppercase text-slate-800 mt-1 tracking-wide font-semibold">
+          <h2 className="font-headline-sm text-xl uppercase text-slate-800 mt-1 tracking-wide font-semibold">
             {d.clients.title}
-          </h3>
+          </h2>
         </Reveal>
       </div>
 

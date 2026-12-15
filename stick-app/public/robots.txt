@@ -1,0 +1,11 @@
+# Blue Codes — robots.txt
+# https://developers.google.com/search/docs/crawling-indexing/robots/intro
+
+User-agent: *
+Allow: /
+
+# Panel de administración: nunca al índice
+Disallow: /admin
+
+# Sitemap
+Sitemap: https://bluecodes.dev/sitemap.xml

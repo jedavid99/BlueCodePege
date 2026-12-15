@@ -65,6 +65,12 @@ function syncLang(lng: string) {
 i18n.on('languageChanged', syncLang);
 syncLang(i18n.language);
 
+/*
+ * Nota SEO: el idioma se cambia por JS en la misma URL (sin prefijos /en/ /pt/),
+ * así que **no se declaran etiquetas hreflang** — hacerlo sin URLs distintas
+ * sería incorrecto. Decisión registrada en docs/SEO-AUDIT.md (punto 10).
+ */
+
 /** Cambia el idioma de la página (queda guardado). */
 export function setLang(lang: Lang) {
   void i18n.changeLanguage(lang);

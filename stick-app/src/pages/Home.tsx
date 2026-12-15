@@ -14,6 +14,8 @@ import { Contact } from '../components/Contact';
 import { Footer } from '../components/Footer';
 import { WhatsAppFab } from '../components/WhatsAppFab';
 import { useSite } from '../store/site';
+import { useLang } from '../i18n';
+import { SITE_URL, useJsonLd, useSeo } from '../seo';
 
 /** id de sección → componente que la renderiza. */
 const SECTION_COMPONENTS: Record<string, ComponentType> = {
@@ -32,6 +34,43 @@ const SECTION_COMPONENTS: Record<string, ComponentType> = {
 
 export function Home() {
   const site = useSite();
+  const lang = useLang();
+
+  useSeo({
+    title: 'Desarrollo de Software y Arquitectura Cloud',
+    description:
+      'Estudio de desarrollo de software y arquitectura cloud: creamos SaaS, apps y plataformas de misión crítica a medida. Pide tu blueprint técnico sin compromiso.',
+    path: '/',
+    lang,
+  });
+
+  // Datos estructurados: identidad del sitio para Google (Organization + WebSite).
+  // Se reescriben si cambian las redes configuradas en el panel.
+  const socials = site.socials.filter((s) => s.enabled && s.href.trim() !== '').map((s) => s.href);
+  useJsonLd(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'Blue Codes',
+      alternateName: site.brand.main,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/favicon.svg`,
+      description:
+        'Estudio de desarrollo de software y arquitectura cloud: SaaS, apps y plataformas de misión crítica a medida.',
+      sameAs: socials,
+    },
+    'organization',
+  );
+  useJsonLd(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Blue Codes',
+      url: `${SITE_URL}/`,
+      inLanguage: ['es', 'en', 'pt'],
+    },
+    'website',
+  );
 
   // Secciones en el orden configurado desde el panel, ocultando las desactivadas.
   const visible = site.sections.filter((s) => s.visible && SECTION_COMPONENTS[s.id]);

@@ -32,6 +32,7 @@ export const en: Dict = {
     note: 'We craft digital experiences and scalable products from a blank sheet for ambitious companies.',
     ctaPrimary: 'Book a Technical Call',
     ctaSecondary: 'View Success Stories',
+    a11yTitle: 'Bespoke software engineering and cloud architecture',
   },
 
   clients: {

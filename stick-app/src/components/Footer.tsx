@@ -115,7 +115,7 @@ export function Footer() {
             const col = d.footer.columns[column.key];
             return (
               <nav key={column.key} className="lg:col-span-2" aria-label={col.title}>
-                <h4 className="text-[11px] uppercase tracking-widest font-semibold text-blue-600 mb-4">{col.title}</h4>
+                <h3 className="text-[11px] uppercase tracking-widest font-semibold text-blue-600 mb-4">{col.title}</h3>
                 <ul className="space-y-2.5 text-sm text-slate-600">
                   {column.links.map((link) => (
                     <li key={link.key}>
@@ -135,7 +135,7 @@ export function Footer() {
           {/* Newsletter */}
           {site.newsletter.enabled && (
           <div className="lg:col-span-2">
-            <h4 className="text-[11px] uppercase tracking-widest font-semibold text-blue-600 mb-4">{nlTitle}</h4>
+            <h3 className="text-[11px] uppercase tracking-widest font-semibold text-blue-600 mb-4">{nlTitle}</h3>
             <p className="text-sm text-slate-600 leading-relaxed mb-4">{nlText}</p>
 
             {status === 'done' ? (

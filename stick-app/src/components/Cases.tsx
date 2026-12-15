@@ -60,7 +60,7 @@ export function Cases() {
             <div className="bg-[#f8f9ff] border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm hover:border-blue-300 hover:shadow-xl transition-all duration-300 grid grid-cols-1 lg:grid-cols-12">
               <div className="lg:col-span-7 relative min-h-[300px] lg:min-h-[380px] bg-slate-900 overflow-hidden">
                 <img
-                  alt="Krypton Threat Guard"
+                  alt={`KRYPTON THREAT GUARD — ${featured.text}`}
                   className="w-full h-full object-cover"
                   src={IMG.shieldcore}
                   loading="lazy"
@@ -121,7 +121,7 @@ export function Cases() {
                 <div className="h-full bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm hover:border-blue-300 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
                   <div className="relative h-60 overflow-hidden bg-slate-900">
                     <img
-                      alt={item.alt}
+                      alt={`${item.title} — ${text?.text ?? item.text}`}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       src={item.img}
                       loading="lazy"

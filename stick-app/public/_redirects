@@ -1,0 +1,14 @@
+# SPA fallback — Cloudflare Pages / Netlify
+#
+# Sin esto, abrir https://TU-DOMINIO/privacidad a mano devuelve 404 en el
+# servidor (la app es una SPA con BrowserRouter y las rutas se resuelven
+# en cliente). La regla sirve cualquier ruta que no exista como fichero
+# y devuelve index.html con 200, dejando que React Router muestre la
+# página correcta (incluidas las 404 reales, que se marcan noindex).
+#
+# Si el hosting es otro:
+#   nginx:    try_files $uri $uri/ /index.html;
+#   Apache:   FallbackResource /index.html
+#   Vercel:   { "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
+#   Node:     historyApiFallback de connect-history-api-fallback
+/*  /index.html  200

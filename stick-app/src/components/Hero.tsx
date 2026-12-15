@@ -104,15 +104,21 @@ export function Hero() {
         className="relative z-10 w-full px-4 sm:px-6 lg:px-8 py-16 text-center max-w-4xl mx-auto flex flex-col items-center"
       >
         <h1 className="font-headline-lg text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tight leading-[1.05] uppercase text-slate-900">
-          <span className="relative inline-block border-b-4 border-blue-500 pb-1">
-            <span className="text-blue-600">{typed}</span>
-            <span className="typewriter-cursor" />
-          </span>
-          .<br />
-          <span className="text-slate-900">{line2}</span>
-          <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500">
-            {line3}
+          {/* H1 estable con keyword: el typewriter es decorativo para los
+              buscadores (su texto cambia en cada rastreo, lo que hacía
+              inestable la señal de la página). */}
+          <span className="sr-only">{d.hero.a11yTitle}</span>
+          <span aria-hidden="true">
+            <span className="relative inline-block border-b-4 border-blue-500 pb-1">
+              <span className="text-blue-600">{typed}</span>
+              <span className="typewriter-cursor" />
+            </span>
+            .<br />
+            <span className="text-slate-900">{line2}</span>
+            <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-600 to-sky-500">
+              {line3}
+            </span>
           </span>
         </h1>
 

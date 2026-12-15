@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Home } from './pages/Home';
+import { NotFound } from './pages/NotFound';
 import { Privacidad } from './pages/Privacidad';
 import { Terminos } from './pages/Terminos';
 import { Seguridad } from './pages/Seguridad';
@@ -63,7 +64,10 @@ export default function App() {
             </Suspense>
           }
         />
-        <Route path="*" element={<Home />} />
+        {/* 404 real: antes este comodín renderizaba la home con HTTP 200
+            (soft 404) y Google podía indexar la misma página bajo
+            cualquier URL inexistente. NotFound se marca noindex. */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   );

@@ -32,6 +32,7 @@ export const pt: Dict = {
     note: 'Criamos experiências digitais e produtos escaláveis a partir de uma folha em branco para empresas ambiciosas.',
     ctaPrimary: 'Agendar Reunião Técnica',
     ctaSecondary: 'Ver Casos de Sucesso',
+    a11yTitle: 'Engenharia de software e arquitetura cloud sob medida',
   },
 
   clients: {

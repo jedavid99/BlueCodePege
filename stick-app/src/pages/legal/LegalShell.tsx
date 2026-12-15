@@ -4,6 +4,7 @@ import { Nav } from '../../components/Nav';
 import { Footer } from '../../components/Footer';
 import { useLang } from '../../i18n';
 import { SHELL, type LegalSection } from '../../i18n/legal';
+import { useSeo } from '../../seo';
 
 export type { LegalSection };
 
@@ -28,6 +29,9 @@ export function LegalShell({ path, eyebrow, title, summary, updated, sections }:
   const lang = useLang();
   const s = SHELL[lang];
   const [active, setActive] = useState(sections[0]?.id);
+
+  // Título, descripción y canónico propios de esta página (y de este idioma).
+  useSeo({ title, description: summary, path, lang });
 
   useEffect(() => {
     const observer = new IntersectionObserver(

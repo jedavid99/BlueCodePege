@@ -24,12 +24,12 @@ export function LangSwitch({ className = '' }: { className?: string }) {
             lang={code}
             onClick={() => setLang(code)}
             aria-pressed={active}
-            aria-label={t(`lang.names.${code}`)}
+            aria-label={`${LANG_LABELS[code]} · ${t(`lang.names.${code}`)}`}
             title={t(`lang.names.${code}`)}
             className={`px-2 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
               active
                 ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-500 hover:text-blue-600 hover:bg-white'
+                : 'text-slate-600 hover:text-blue-600 hover:bg-white'
             }`}
           >
             {LANG_LABELS[code]}

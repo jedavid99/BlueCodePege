@@ -1,9 +1,25 @@
-import { useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Globe3D } from './Globe3D';
 import { Reveal } from './Reveal';
 import { COUNTRIES, REGION_GROUPS, type Country } from '../data';
 import { useDict } from '../i18n';
+
+/**
+ * `three` + React Three Fiber + drei pesan ~1 MB: se importan de forma
+ * diferida para que no entren en el bundle inicial. El chunk solo se pide
+ * cuando la sección de cobertura se acerca al viewport (ver punto 19 de
+ * docs/SEO-AUDIT.md).
+ */
+const Globe3D = lazy(() => import('./Globe3D').then((m) => ({ default: m.Globe3D })));
+
+/** Sustituto mientras llega el chunk del globo (mismo hueco, sin salto de layout). */
+function GlobePlaceholder() {
+  return (
+    <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+      <span className="material-symbols-outlined text-blue-500/50 text-6xl animate-pulse">public</span>
+    </div>
+  );
+}
 
 const SLA_STATS = [
   { value: '99.99%', label: 'Uptime Global SLA', accent: true },
@@ -17,6 +33,31 @@ export function Coverage() {
   const [selected, setSelected] = useState<Country | null>(
     COUNTRIES.find((c) => c.id === 'usa') ?? null,
   );
+
+  // El globo solo se monta cuando su contenedor está a ~400px del viewport:
+  // así la textura y three.js no se descargan si el usuario nunca baja hasta aquí.
+  const globeRef = useRef<HTMLDivElement>(null);
+  const [showGlobe, setShowGlobe] = useState(false);
+
+  useEffect(() => {
+    const el = globeRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setShowGlobe(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShowGlobe(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '400px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   /** Nombre del país en el idioma activo. */
   const countryName = (c: Country) => d.coverage.countries[c.id] ?? c.name;
@@ -50,9 +91,9 @@ export function Coverage() {
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
                       <span className={`w-2.5 h-2.5 rounded-full animate-pulse ${group.dotClass}`} />
-                      <h4 className="font-headline-sm text-base uppercase text-slate-900 font-semibold tracking-wide">
+                      <h3 className="font-headline-sm text-base uppercase text-slate-900 font-semibold tracking-wide">
                         {d.coverage.regions[group.title]?.title ?? group.title}
-                      </h4>
+                      </h3>
                     </div>
                     <span
                       className={`px-2 py-0.5 rounded text-[10px] uppercase font-mono font-bold border ${group.badgeClass}`}
@@ -107,8 +148,15 @@ export function Coverage() {
 
                 {/* Globo */}
                 <div className="w-full h-[460px] sm:h-[520px] flex items-center justify-center relative overflow-hidden my-2">
-                  <div className="relative w-80 h-80 sm:w-[420px] sm:h-[420px] rounded-full shadow-[0_0_80px_rgba(37,99,235,0.25)] border border-blue-200/70 overflow-hidden flex items-center justify-center bg-blue-950/10">
-                    <Globe3D className="absolute inset-0 w-full h-full" onSelect={setSelected} />
+                  <div
+                    ref={globeRef}
+                    className="relative w-80 h-80 sm:w-[420px] sm:h-[420px] rounded-full shadow-[0_0_80px_rgba(37,99,235,0.25)] border border-blue-200/70 overflow-hidden flex items-center justify-center bg-blue-950/10"
+                  >
+                    {showGlobe && (
+                      <Suspense fallback={<GlobePlaceholder />}>
+                        <Globe3D className="absolute inset-0 w-full h-full" onSelect={setSelected} />
+                      </Suspense>
+                    )}
                   </div>
 
                   {/* Ficha técnica dinámica del país seleccionado */}
@@ -127,9 +175,9 @@ export function Coverage() {
                             <span className="text-3xl leading-none">{selected.flag}</span>
                             <div>
                               <div className="flex items-center gap-2">
-                                <h4 className="font-headline-sm text-base uppercase text-slate-900 font-bold">
+                                <h3 className="font-headline-sm text-base uppercase text-slate-900 font-bold">
                                   {countryName(selected)}
-                                </h4>
+                                </h3>
                                 <span className="px-2 py-0.5 rounded bg-blue-100 text-[10px] font-mono text-blue-800 font-bold">
                                   {selected.code}
                                 </span>

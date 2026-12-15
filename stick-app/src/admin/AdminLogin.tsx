@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { getSession, getDemoHint, login } from './auth';
+import { useSeo } from '../seo';
 
 /**
  * Acceso al panel de administración. No hay ningún enlace desde la landing:
@@ -13,6 +14,10 @@ export function AdminLogin() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  // El acceso al panel no debe aparecer en los buscadores.
+  // (Hook antes del return condicional de la sesión.)
+  useSeo({ title: 'Acceso administrativo', description: 'Acceso privado al panel de Blue Codes.', noindex: true });
 
   // Si ya hay sesión, directo al panel
   if (getSession()) return <Navigate to="/admin" replace />;

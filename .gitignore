@@ -1,0 +1,4 @@
+# Skills de agentes locales (no se suben al repo)
+.agents/skills/
+.agents/
+skills-lock.json

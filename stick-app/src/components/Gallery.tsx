@@ -148,7 +148,7 @@ export function Gallery() {
               >
                 <div className="relative h-64 overflow-hidden bg-slate-900">
                   <img
-                    alt={project.alt}
+                    alt={`${project.title} — ${text}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     src={project.img}
                     loading="lazy"

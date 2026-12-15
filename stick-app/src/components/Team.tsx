@@ -31,7 +31,7 @@ export function Team() {
               <div className="h-full bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:border-blue-300 transition-all duration-300 flex flex-col group">
                 <div className="relative h-72 w-full overflow-hidden bg-slate-100">
                   <img
-                    alt={member.name}
+                    alt={`${member.name} — ${member.role}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     src={member.photo}
                     loading="lazy"

@@ -352,12 +352,12 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   },
 
   heroImages: [
-    { id: 'aura-ledger', src: IMG_SRC.auraLedger, alt: 'Aura Capital Ledger', enabled: true },
-    { id: 'vitalis', src: IMG_SRC.vitalis, alt: 'Vitalis BioSync', enabled: true },
-    { id: 'soundworks', src: IMG_SRC.soundworks, alt: 'Aura Soundworks', enabled: true },
-    { id: 'shieldcore', src: IMG_SRC.shieldcore, alt: 'ShieldCore Zero-Trust', enabled: true },
-    { id: 'kubernetes', src: IMG_SRC.kubernetes, alt: 'Kubernetes Mesh', enabled: true },
-    { id: 'devops', src: IMG_SRC.devops, alt: 'DevOps Suite', enabled: true },
+    { id: 'aura-ledger', src: IMG_SRC.auraLedger, alt: 'Aura Capital Ledger: terminal de negociación financiera con datos en tiempo real', enabled: true },
+    { id: 'vitalis', src: IMG_SRC.vitalis, alt: 'Vitalis BioSync: aplicación médica de monitorización continua de signos vitales', enabled: true },
+    { id: 'soundworks', src: IMG_SRC.soundworks, alt: 'Aura Soundworks: tienda e-commerce de audio profesional', enabled: true },
+    { id: 'shieldcore', src: IMG_SRC.shieldcore, alt: 'ShieldCore: plataforma de ciberseguridad Zero-Trust para banca', enabled: true },
+    { id: 'kubernetes', src: IMG_SRC.kubernetes, alt: 'Kubernetes Mesh: infraestructura multi-región orquestada en clústeres', enabled: true },
+    { id: 'devops', src: IMG_SRC.devops, alt: 'DevOps Suite: consola de despliegue e integración continua', enabled: true },
   ],
 
   sections: [

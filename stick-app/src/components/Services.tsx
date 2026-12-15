@@ -1,6 +1,8 @@
 import { Reveal } from './Reveal';
 import { useSite } from '../store/site';
-import { es, tx, txFields, useDict } from '../i18n';
+import { es, tx, txFields, useDict, useLang } from '../i18n';
+import { COUNTRIES } from '../data';
+import { SITE_URL, useJsonLd } from '../seo';
 
 /** Tonos del icono por posición (mismo reparto que el diseño original). */
 const SERVICE_TONES = [
@@ -13,8 +15,17 @@ const SERVICE_TONES = [
 export function Services() {
   const site = useSite();
   const d = useDict();
+  const lang = useLang();
   const { eyebrow, title, intro } = site.services;
   const services = site.services.items.filter((s) => s.enabled);
+
+  // Categoría del servicio en el idioma activo (schema.org `serviceType`).
+  const serviceType =
+    lang === 'en'
+      ? 'Software development & cloud architecture'
+      : lang === 'pt'
+        ? 'Desenvolvimento de software e arquitetura cloud'
+        : 'Desarrollo de software y arquitectura cloud';
 
   // Encabezado traducido solo si el panel no lo ha editado
   const head = {
@@ -22,6 +33,53 @@ export function Services() {
     title: tx(title, es.services.title, d.services.title),
     intro: tx(intro, es.services.intro, d.services.intro),
   };
+
+  // Capacidades ya traducidas campo a campo: alimentan tanto el marcado como
+  // los datos estructurados (el schema debe describir lo que realmente se ve).
+  const items = services.map((service) =>
+    txFields(
+      service,
+      es.services.items[service.title] as Record<string, unknown> | undefined,
+      d.services.items[service.title] as Record<string, unknown> | undefined,
+    ),
+  );
+
+  // Datos estructurados: oferta de servicios de la organización, con el mismo
+  // catálogo (y el mismo idioma) que muestra la sección. Si todas las
+  // capacidades están ocultas, `useJsonLd(null, …)` retira el bloque.
+  useJsonLd(
+    items.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: head.title,
+          serviceType,
+          description: head.intro,
+          provider: {
+            '@type': 'Organization',
+            name: 'Blue Codes',
+            url: `${SITE_URL}/`,
+            logo: `${SITE_URL}/favicon.svg`,
+          },
+          areaServed: COUNTRIES.map((c) => c.name),
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: head.title,
+            itemListElement: items.map((item, i) => ({
+              '@type': 'Offer',
+              position: i + 1,
+              itemOffered: {
+                '@type': 'Service',
+                name: item.title,
+                description: item.text,
+                keywords: item.tags.join(', '),
+              },
+            })),
+          },
+        }
+      : null,
+    'service',
+  );
 
   // Sin capacidades visibles no pintamos la sección.
   if (services.length === 0) return null;
@@ -40,15 +98,9 @@ export function Services() {
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {services.map((service, i) => {
-            // Traducción campo a campo; lo editado desde el panel se queda igual
-            const item = txFields(
-              service,
-              es.services.items[service.title] as Record<string, unknown> | undefined,
-              d.services.items[service.title] as Record<string, unknown> | undefined,
-            );
+          {items.map((item, i) => {
             return (
-              <Reveal key={service.id} delay={Math.min(i * 0.08, 0.4)}>
+              <Reveal key={item.id} delay={Math.min(i * 0.08, 0.4)}>
                 <div className="h-full p-8 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:border-blue-300 hover:shadow-xl transition-all duration-300">
                   <div
                     className={`w-12 h-12 rounded-xl border flex items-center justify-center mb-6 ${SERVICE_TONES[i % SERVICE_TONES.length]}`}

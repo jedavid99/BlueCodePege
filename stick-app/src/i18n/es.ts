@@ -17,6 +17,8 @@ export interface Dict {
     note: string;
     ctaPrimary: string;
     ctaSecondary: string;
+    /** H1 estable para buscadores (el typewriter es decorativo). */
+    a11yTitle: string;
   };
 
   clients: { eyebrow: string; title: string };
@@ -166,6 +168,7 @@ export const es: Dict = {
     note: 'Creamos experiencias digitales y productos escalables desde una hoja en blanco para empresas ambiciosas.',
     ctaPrimary: 'Agendar Reunión Técnica',
     ctaSecondary: 'Ver Casos de Éxito',
+    a11yTitle: 'Ingeniería de software y arquitectura cloud a medida',
   },
 
   clients: {
