@@ -41,16 +41,6 @@ export function Contact() {
     setSent(false);
   };
 
-  /** CTA principal: vuelve al formulario y enfoca el primer campo. */
-  const focusForm = () => {
-    if (!sent) {
-      document.getElementById('contact-name')?.focus();
-      return;
-    }
-    setSent(false);
-    window.setTimeout(() => document.getElementById('contact-name')?.focus(), 320);
-  };
-
   const inputClass =
     'w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-blue-500 focus:bg-white transition-all placeholder:text-slate-400';
 
@@ -231,22 +221,6 @@ export function Contact() {
             )}
           </AnimatePresence>
         </Reveal>
-
-        <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
-          <button
-            type="button"
-            onClick={focusForm}
-            className="px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider rounded-lg shadow-lg shadow-blue-600/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
-          >
-            {d.contact.ctaStart}
-          </button>
-          <a
-            className="px-8 py-3.5 bg-white text-slate-700 hover:text-blue-600 border border-slate-300 font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-slate-50 transition-all shadow-sm"
-            href="#galeria"
-          >
-            {d.contact.ctaCases}
-          </a>
-        </div>
       </div>
     </section>
   );

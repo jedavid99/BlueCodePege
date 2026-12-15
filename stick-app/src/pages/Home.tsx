@@ -37,7 +37,7 @@ export function Home() {
   const lang = useLang();
 
   useSeo({
-    title: 'Desarrollo de Software y Arquitectura Cloud',
+    title: 'Software & Cloud a medida',
     description:
       'Estudio de desarrollo de software y arquitectura cloud: creamos SaaS, apps y plataformas de misión crítica a medida. Pide tu blueprint técnico sin compromiso.',
     path: '/',

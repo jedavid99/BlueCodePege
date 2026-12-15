@@ -453,8 +453,6 @@ export const en: Dict = {
       explore: 'Browse Projects',
       wa: 'Continue on WhatsApp',
     },
-    ctaStart: 'START YOUR PROJECT TODAY',
-    ctaCases: 'VIEW SUCCESS STORIES',
     noCompany: 'Not specified',
   },
 
@@ -511,5 +509,15 @@ export const en: Dict = {
     button: 'Join the radar',
   },
 
-  whatsapp: { label: ' WhatsApp' },
+  whatsapp: {
+    label: ' WhatsApp',
+    title: 'Message us on WhatsApp',
+    intro: "Tell us what you need and we'll reply in minutes.",
+    typeLabel: 'What kind of app would you like?',
+    messageLabel: 'Your inquiry',
+    placeholder: 'Share your idea, timeline or budget…',
+    send: 'Send on WhatsApp',
+    close: 'Close',
+    other: 'Other / Not sure yet',
+  },
 };

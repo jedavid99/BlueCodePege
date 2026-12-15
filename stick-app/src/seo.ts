@@ -14,7 +14,7 @@ import { useEffect } from 'react';
 export const SITE_URL = 'https://bluecodes.dev';
 
 export interface SeoInput {
-  /** Título de la pestaña. Se le añade « | Blue Codes» si no lo lleva. */
+  /** Título de la pestaña. Se le antepone «Blue Codes — » si no lo lleva. */
   title: string;
   /** Meta description, 140–160 caracteres. */
   description: string;
@@ -29,7 +29,15 @@ export interface SeoInput {
 /** Portada por defecto para compartir en redes. */
 export const DEFAULT_OG_IMAGE = '/og-cover.jpg';
 
-const TITLE_SUFFIX = ' | Blue Codes';
+const BRAND = 'Blue Codes';
+
+/**
+ * Título de pestaña con la marca **primero**: en pestañas angostas el final
+ * se recorta, así que así «Blue Codes» siempre queda visible.
+ */
+function brandTitle(title: string): string {
+  return title.includes(BRAND) ? title : `${BRAND} — ${title}`;
+}
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -98,7 +106,7 @@ export function useSeo({ title, description, path, noindex = false, image, lang 
     const previousDesc =
       document.head.querySelector<HTMLMetaElement>('meta[name="description"]')?.getAttribute('content') ?? null;
 
-    const fullTitle = title.endsWith(TITLE_SUFFIX) ? title : `${title}${TITLE_SUFFIX}`;
+    const fullTitle = brandTitle(title);
     const resolvedPath = normalizePath(path ?? window.location.pathname);
     const url = `${SITE_URL}${resolvedPath}`;
     const imageUrl = `${SITE_URL}${normalizePath(image ?? DEFAULT_OG_IMAGE)}`;
@@ -133,7 +141,7 @@ export function useSeo({ title, description, path, noindex = false, image, lang 
 
 /** Versión declarativa para usar fuera de componentes (no cubre el desmontado). */
 export function applySeo(input: SeoInput & { lang?: string }) {
-  const fullTitle = input.title.endsWith(TITLE_SUFFIX) ? input.title : `${input.title}${TITLE_SUFFIX}`;
+  const fullTitle = brandTitle(input.title);
   document.title = fullTitle;
   upsertMeta('name', 'description', input.description);
   const url = `${SITE_URL}${normalizePath(input.path ?? window.location.pathname)}`;

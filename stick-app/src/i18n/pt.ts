@@ -453,8 +453,6 @@ export const pt: Dict = {
       explore: 'Explorar Projetos',
       wa: 'Continuar pelo WhatsApp',
     },
-    ctaStart: 'INICIAR O SEU PROJETO HOJE',
-    ctaCases: 'VER CASOS DE SUCESSO',
     noCompany: 'Não especificado',
   },
 
@@ -511,5 +509,15 @@ export const pt: Dict = {
     button: 'Entrar no radar',
   },
 
-  whatsapp: { label: ' WhatsApp' },
+  whatsapp: {
+    label: ' WhatsApp',
+    title: 'Fale conosco no WhatsApp',
+    intro: 'Conte o que você precisa e respondemos em minutos.',
+    typeLabel: 'Que tipo de app você gostaria?',
+    messageLabel: 'Sua consulta',
+    placeholder: 'Conte sua ideia, prazo ou orçamento…',
+    send: 'Enviar no WhatsApp',
+    close: 'Fechar',
+    other: 'Outro / Ainda não sei',
+  },
 };

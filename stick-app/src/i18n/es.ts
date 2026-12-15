@@ -107,8 +107,6 @@ export interface Dict {
     submit: string;
     whatsapp: string;
     success: { badge: string; ticket: string; text: string; again: string; explore: string; wa: string };
-    ctaStart: string;
-    ctaCases: string;
     noCompany: string;
   };
 
@@ -133,7 +131,18 @@ export interface Dict {
 
   /** Valores por defecto editables desde el panel */
   newsletter: { title: string; text: string; button: string };
-  whatsapp: { label: string };
+  whatsapp: {
+    label: string;
+    /** Panel de consulta desplegable del botón flotante */
+    title: string;
+    intro: string;
+    typeLabel: string;
+    messageLabel: string;
+    placeholder: string;
+    send: string;
+    close: string;
+    other: string;
+  };
 }
 
 export const es: Dict = {
@@ -589,8 +598,6 @@ export const es: Dict = {
       explore: 'Explorar Proyectos',
       wa: 'Continuar por WhatsApp',
     },
-    ctaStart: 'INICIAR TU PROYECTO HOY',
-    ctaCases: 'VER CASOS DE ÉXITO',
     noCompany: 'Sin especificar',
   },
 
@@ -647,5 +654,15 @@ export const es: Dict = {
     button: 'Unirme al radar',
   },
 
-  whatsapp: { label: ' WhatsApp' },
+  whatsapp: {
+    label: ' WhatsApp',
+    title: 'Escríbenos por WhatsApp',
+    intro: 'Cuéntanos qué necesitas y te respondemos en minutos.',
+    typeLabel: '¿Qué tipo de app te gustaría?',
+    messageLabel: 'Tu consulta',
+    placeholder: 'Cuéntanos tu idea, plazo o presupuesto…',
+    send: 'Enviar por WhatsApp',
+    close: 'Cerrar',
+    other: 'Otro / Aún no lo sé',
+  },
 };
