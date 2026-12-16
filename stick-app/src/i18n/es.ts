@@ -247,7 +247,7 @@ export const es: Dict = {
     title: 'SOFTWARE SIN FRONTERAS: IMPACTO EN MÁS DE 10 PAÍSES.',
     intro:
       'Arquitecturas cloud y aplicaciones móviles desplegadas con baja latencia en los principales centros tecnológicos y mercados de América Latina, Norteamérica y Europa.',
-    hint: '💡 Haz clic en cualquier nodo o país para ver la ficha técnica y proyectos en producción',
+    
     drag: 'Arrastra para rotar el globo 3D con fronteras nítidas',
     nodes: '10 Nodos Activos en Producción',
     usaSuffix: ' (SF & NY)',
@@ -589,15 +589,7 @@ export const es: Dict = {
     },
     nda: 'Requiero firma de acuerdo de confidencialidad (NDA estándar) antes del intercambio de especificaciones técnicas.',
     submit: 'Enviar Solicitud Técnica',
-    whatsapp: 'WhatsApp directo',
-    success: {
-      badge: 'Solicitud Recibida con Éxito',
-      ticket: 'Ticket Asignado:',
-      text: 'Nuestro equipo de arquitectura revisará los requerimientos adjuntos. Te contactaremos en menos de 24 horas con el pre-análisis y el NDA para coordinar la sesión técnica.',
-      again: 'Enviar otra solicitud',
-      explore: 'Explorar Proyectos',
-      wa: 'Continuar por WhatsApp',
-    },
+    
     noCompany: 'Sin especificar',
   },
 

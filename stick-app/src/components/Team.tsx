@@ -16,7 +16,7 @@ export function Team() {
     <section className="w-full bg-white py-20 lg:py-28" id="equipo">
       <div className="w-full px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
         <Reveal className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-widest text-blue-600 font-semibold bg-blue-50 border border-blue-200/80 px-3.5 py-1 rounded-full inline-block">
+          <span className="text-xs uppercase tracking-widest text-blue-600 font-semibold">
             {d.team.eyebrow}
           </span>
           <h2 className="font-headline-lg text-3xl sm:text-4xl lg:text-5xl uppercase text-slate-900 mt-3 font-semibold">

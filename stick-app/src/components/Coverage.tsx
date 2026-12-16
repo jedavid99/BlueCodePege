@@ -69,16 +69,14 @@ export function Coverage() {
       <div className="w-full px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto relative z-10">
         {/* Encabezado de la sección */}
         <Reveal className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-widest text-blue-600 font-semibold bg-blue-50 border border-blue-200/80 px-3.5 py-1 rounded-full inline-block">
+          <span className="text-xs uppercase tracking-widest text-blue-600 font-semibold">
             {d.coverage.eyebrow}
           </span>
           <h2 className="font-headline-lg text-3xl sm:text-4xl lg:text-5xl uppercase text-slate-900 mt-3 font-semibold">
             {d.coverage.title}
           </h2>
           <p className="font-body-lg text-slate-600 mt-4 leading-relaxed">{d.coverage.intro}</p>
-          <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50/80 border border-blue-200/80 text-blue-700 text-xs font-medium shadow-sm">
-            <span>{d.coverage.hint}</span>
-          </div>
+          
         </Reveal>
 
         {/* Grid: paneles HUD + globo 3D */}
